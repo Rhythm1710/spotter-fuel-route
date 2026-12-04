@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Fuel route",
+    "description": "Route, cost-optimal fuel stops, and total fuel cost. Start the app with `python manage.py runserver` and set baseUrl if it is not on port 8000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "New York, NY to Los Angeles, CA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\"\n}\n"
+        },
+        "url": "{{baseUrl}}/api/route/",
+        "description": "Cross-country trip. City names are geocoded offline, so the only external call is one OSRM route request (none if that route is already cached). A full tank is assumed, so the response charges only the gallons bought along the way."
+      }
+    },
+    {
+      "name": "Boston, MA to Providence, RI",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Boston, MA\",\n  \"finish\": \"Providence, RI\"\n}\n"
+        },
+        "url": "{{baseUrl}}/api/route/",
+        "description": "Short trip. The starting tank covers it, so stops is empty and total_cost is 0."
+      }
+    },
+    {
+      "name": "Coordinates, Chicago area to St. Louis area",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\"lat\": 41.8781, \"lng\": -87.6298},\n  \"finish\": {\"lat\": 38.6270, \"lng\": -90.1994}\n}\n"
+        },
+        "url": "{{baseUrl}}/api/route/",
+        "description": "Same API with explicit coordinates. No geocoder call. Optional range_miles, mpg, and corridor_miles can be added to the body."
+      }
+    },
+    {
+      "name": "Map, New York to Los Angeles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/map/?start=New York, NY&finish=Los Angeles, CA",
+        "description": "HTML map. Open this URL in a browser rather than the Postman response pane."
+      }
+    }
+  ]
+}

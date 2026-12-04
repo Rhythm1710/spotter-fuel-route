@@ -1,0 +1,149 @@
+{
+  "start": {
+    "query": "Boston, MA",
+    "label": "Boston, MA",
+    "lat": 42.35843,
+    "lng": -71.05977,
+    "geocode_source": "offline",
+    "from_cache": true
+  },
+  "finish": {
+    "query": "Providence, RI",
+    "label": "Providence, RI",
+    "lat": 41.82399,
+    "lng": -71.41283,
+    "geocode_source": "offline",
+    "from_cache": true
+  },
+  "distance_miles": 50.25,
+  "duration_seconds": 4072.0,
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        -71.060035,
+        42.358548
+      ],
+      [
+        -71.063902,
+        42.33975
+      ],
+      [
+        -71.043091,
+        42.288044
+      ],
+      [
+        -71.047068,
+        42.266542
+      ],
+      [
+        -71.023911,
+        42.238137
+      ],
+      [
+        -71.023964,
+        42.227299
+      ],
+      [
+        -71.059781,
+        42.206627
+      ],
+      [
+        -71.142368,
+        42.204364
+      ],
+      [
+        -71.18002,
+        42.161756
+      ],
+      [
+        -71.217593,
+        42.137743
+      ],
+      [
+        -71.231999,
+        42.11533
+      ],
+      [
+        -71.222251,
+        42.081674
+      ],
+      [
+        -71.243277,
+        42.043136
+      ],
+      [
+        -71.289532,
+        42.001583
+      ],
+      [
+        -71.299367,
+        41.962882
+      ],
+      [
+        -71.336729,
+        41.913827
+      ],
+      [
+        -71.374528,
+        41.896104
+      ],
+      [
+        -71.379992,
+        41.875505
+      ],
+      [
+        -71.403226,
+        41.865551
+      ],
+      [
+        -71.419866,
+        41.824714
+      ],
+      [
+        -71.412669,
+        41.823867
+      ]
+    ]
+  },
+  "polyline": "}cpaGf|upLntBbWdbIaaCjeCzWnpDwoCvbAHd`Cz~EdMdcOfiGhjFbuCxiF`kC`yAjqE}{@xoFlbCvbG``HzpFn|@pqHnhFxmBfkFv_Cba@d}@fpCf~F~fBfD_l@",
+  "stops": [],
+  "total_miles": 50.25,
+  "total_gallons": 0,
+  "total_cost": 0,
+  "gallons_consumed": 5.025,
+  "gallons_purchased": 0,
+  "initial_gallons": 50.0,
+  "stations_near_route": 6,
+  "max_station_gap_miles": 17.58,
+  "assumptions": {
+    "start_tank": "full",
+    "initial_fuel_cost": "not charged; the tank is already full",
+    "range_miles": 500.0,
+    "mpg": 10.0,
+    "tank_gallons": 50.0,
+    "corridor_miles": 10.0,
+    "mile_marker": "distance along the route; the short detour off the highway is not added",
+    "stop_coordinates": "city/state centroid from the offline dataset, not the pump"
+  },
+  "external_calls": {
+    "osrm": 0,
+    "geocode": 0,
+    "total": 0
+  },
+  "cache": {
+    "route": true,
+    "start": true,
+    "finish": true
+  },
+  "timings_ms": {
+    "index_load": 0.0,
+    "geocode": 0.12,
+    "city_table_load": 0.0,
+    "osrm": 0.5,
+    "corridor": 0.64,
+    "fuel_plan": 0.01,
+    "geometry": 0.25,
+    "total": 2.01
+  }
+}

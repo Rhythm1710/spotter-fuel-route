@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel route</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #5c6778;
+      --line: #e4e8ee;
+      --panel: #f7f8fa;
+      --accent: #1d4e89;
+      --cost: #0f6b3c;
+      --warn: #8a2b1b;
+      --warn-bg: #fdecea;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+    aside {
+      width: 400px;
+      flex: none;
+      overflow: auto;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 20px 20px 32px;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+    form { display: grid; gap: 8px; margin-bottom: 16px; }
+    label { font-size: 12px; font-weight: 650; color: var(--muted); }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cfd6e0;
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+    }
+    button {
+      margin-top: 4px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { background: #173e6e; }
+    .error {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .stat span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat strong { display: block; margin-top: 2px; font-size: 18px; font-variant-numeric: tabular-nums; }
+    .stat.cost strong { color: var(--cost); }
+    .meta { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    li button.stop {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 500;
+    }
+    li button.stop:hover { border-color: var(--accent); }
+    .stop b { font-weight: 680; }
+    .stop .row { display: flex; justify-content: space-between; gap: 8px; }
+    .stop .minor { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    #map { flex: 1; min-width: 0; background: #d5dde6; }
+    .pin {
+      background: transparent;
+      border: 0;
+    }
+    .pin div {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #fff;
+      font: 700 12px/26px system-ui, sans-serif;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,.35);
+      border: 2px solid #fff;
+    }
+    @media (max-width: 800px) {
+      body { flex-direction: column; }
+      aside { width: auto; max-height: 46vh; }
+      #map { min-height: 54vh; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>Fuel route</h1>
+    <p class="sub">Cheapest stops on a US drive. 500 mile range, 10 mpg, tank starts full.</p>
+    <form method="get" action="/map/">
+      <label for="start">Start</label>
+      <input id="start" name="start" value="{{ start }}" placeholder="New York, NY" autocomplete="off" required>
+      <label for="finish">Finish</label>
+      <input id="finish" name="finish" value="{{ finish }}" placeholder="Los Angeles, CA" autocomplete="off" required>
+      <button type="submit">Plan route</button>
+    </form>
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if not result and not error %}
+      <p class="meta">Try New York, NY to Los Angeles, CA, or a short hop such as Boston, MA to Providence, RI. The same plan is available as <code>POST /api/route/</code>.</p>
+    {% endif %}
+    <div id="summary"></div>
+    <ol id="stops"></ol>
+  </aside>
+  <div id="map"></div>
+  {{ result|json_script:"route-data" }}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const raw = document.getElementById("route-data");
+    const data = raw ? JSON.parse(raw.textContent) : null;
+    const map = L.map("map", {zoomControl: true});
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    function pin(color, text) {
+      return L.divIcon({
+        className: "pin",
+        html: '<div style="background:' + color + '">' + text + '</div>',
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14]
+      });
+    }
+
+    const summary = document.getElementById("summary");
+    const list = document.getElementById("stops");
+    if (!data || !data.geometry) {
+      map.setView([39.5, -98.35], 4);
+    } else {
+      const line = L.geoJSON(data.geometry, {style: {color: "#1d4e89", weight: 5, opacity: 0.9}}).addTo(map);
+      const bounds = line.getBounds();
+      const start = L.marker([data.start.lat, data.start.lng], {icon: pin("#0f6b3c", "A"), zIndexOffset: 500})
+        .bindPopup("<b>Start</b><br>" + (data.start.label || ""))
+        .addTo(map);
+      const finish = L.marker([data.finish.lat, data.finish.lng], {icon: pin("#8a2b1b", "B"), zIndexOffset: 500})
+        .bindPopup("<b>Finish</b><br>" + (data.finish.label || ""))
+        .addTo(map);
+      bounds.extend(start.getLatLng());
+      bounds.extend(finish.getLatLng());
+
+      const money = function (value) {
+        return "$" + Number(value).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      };
+      const calls = data.external_calls || {};
+      const times = data.timings_ms || {};
+      summary.innerHTML =
+        '<div class="stats">' +
+          '<div class="stat"><span>Miles</span><strong>' + data.total_miles.toLocaleString() + '</strong></div>' +
+          '<div class="stat cost"><span>Fuel cost</span><strong>' + money(data.total_cost) + '</strong></div>' +
+          '<div class="stat"><span>Stops</span><strong>' + data.stops.length + '</strong></div>' +
+        '</div>' +
+        '<p class="meta">' + data.total_gallons + ' gal bought · ' + data.gallons_consumed +
+        ' gal burned · ' + calls.total + ' external call' + (calls.total === 1 ? '' : 's') +
+        ' · ' + Math.round(times.total) + ' ms' +
+        (data.cache && data.cache.route ? ' · route cached' : '') + '</p>';
+
+      data.stops.forEach(function (stop, index) {
+        const number = String(index + 1);
+        const marker = L.marker([stop.lat, stop.lng], {icon: pin("#c2410c", number)})
+          .bindPopup(
+            "<b>" + number + ". " + stop.name + "</b><br>" +
+            stop.city + ", " + stop.state + "<br>" +
+            "$" + stop.price_per_gallon.toFixed(3) + "/gal · " + stop.gallons + " gal · " + money(stop.cost) +
+            "<br>mile " + stop.mile_marker
+          )
+          .addTo(map);
+        bounds.extend(marker.getLatLng());
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "stop";
+        button.innerHTML =
+          '<div class="row"><b>' + number + '. ' + stop.name + '</b><span>' + money(stop.cost) + '</span></div>' +
+          '<div class="minor">' + stop.city + ', ' + stop.state + ' · mile ' + stop.mile_marker +
+          ' · ' + stop.gallons + ' gal @ $' + stop.price_per_gallon.toFixed(3) + '</div>';
+        button.addEventListener("click", function () {
+          map.setView(marker.getLatLng(), Math.max(map.getZoom(), 8));
+          marker.openPopup();
+        });
+        item.appendChild(button);
+        list.appendChild(item);
+      });
+      if (!data.stops.length) {
+        const note = document.createElement("p");
+        note.className = "meta";
+        note.textContent = "The starting tank covers this trip, so no fuel is bought.";
+        list.appendChild(note);
+      }
+      map.fitBounds(bounds.pad(0.08));
+    }
+  </script>
+</body>
+</html>
