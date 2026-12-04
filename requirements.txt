@@ -1,0 +1,4 @@
+Django==6.1.4
+requests==2.34.2
+scipy==1.18.1
+numpy==2.5.5
