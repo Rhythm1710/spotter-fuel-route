@@ -86,7 +86,16 @@ def plan_trip(payload: dict) -> tuple[int, dict]:
     geocode_ms = (time.perf_counter() - started) * 1000.0
     osrm_started = time.perf_counter()
     try:
-        route, route_cached, osrm_calls = get_route(start["lat"], start["lng"], finish["lat"], finish["lng"])
+        # A geocoder call already spent part of the 3-call budget, so do not
+        # also retry OSRM. Two Nominatim lookups plus one route is the cap.
+        geocode_calls = start_calls + finish_calls
+        route, route_cached, osrm_calls = get_route(
+            start["lat"],
+            start["lng"],
+            finish["lat"],
+            finish["lng"],
+            retry=geocode_calls == 0,
+        )
     except OsrmError as exc:
         raise TripError(str(exc), status=502) from exc
     osrm_ms = (time.perf_counter() - osrm_started) * 1000.0

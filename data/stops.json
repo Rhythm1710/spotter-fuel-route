@@ -1,8 +1,9 @@
 {
   "source_rows": 8151,
   "unique_opis_ids": 6738,
-  "stops_written": 6738,
-  "geocode": "offline city/state via data/us_cities.csv (GeoNames populated places)",
+  "outside_us_dropped": 112,
+  "stops_written": 6626,
+  "geocode": "offline city/state via data/us_cities.csv; 50 US states and DC only",
   "stops": [
     {
       "opis_id": 7,
@@ -1259,17 +1260,6 @@
       "lng": -82.43349
     },
     {
-      "opis_id": 629,
-      "name": "FLYING J #850",
-      "address": "TCH-16",
-      "city": "Edmonton",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.39625375,
-      "lat": 53.55014,
-      "lng": -113.46871
-    },
-    {
       "opis_id": 636,
       "name": "UNION 76",
       "address": "I-5, EXIT 233 E",
@@ -1301,17 +1291,6 @@
       "price": 3.42566666,
       "lat": 35.96064,
       "lng": -83.92074
-    },
-    {
-      "opis_id": 659,
-      "name": "FLYING J #869",
-      "address": "HWY 2 SOUTH",
-      "city": "Nanton",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.39948962,
-      "lat": 50.35008,
-      "lng": -113.76866
     },
     {
       "opis_id": 669,
@@ -13964,17 +13943,6 @@
       "lng": -81.18816
     },
     {
-      "opis_id": 20129,
-      "name": "FLYING J #848- ROAD KING TRUCK",
-      "address": "HIGHWAY 2, EXIT 251",
-      "city": "Calgary",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.39625375,
-      "lat": 51.05011,
-      "lng": -114.08529
-    },
-    {
       "opis_id": 44228,
       "name": "I-69 TRUCKSTOP TRAVEL CENTER",
       "address": "I-69, EXIT 184 & SR-19",
@@ -15271,17 +15239,6 @@
       "price": 3.129,
       "lat": 41.73361,
       "lng": -92.44546
-    },
-    {
-      "opis_id": 52493,
-      "name": "10 ACRE TRUCKSTOP",
-      "address": "HWY-401, EXIT 53B & HWY 1",
-      "city": "Belleville",
-      "state": "ON",
-      "rack_id": "420",
-      "price": 3.36857692,
-      "lat": 44.16682,
-      "lng": -77.38277
     },
     {
       "opis_id": 52510,
@@ -19134,17 +19091,6 @@
       "lng": -89.81735
     },
     {
-      "opis_id": 61908,
-      "name": "CRANBROOK HUSKY",
-      "address": "HWY 3/95",
-      "city": "Cranbrook",
-      "state": "BC",
-      "rack_id": "50",
-      "price": 4.5076218,
-      "lat": 49.49991,
-      "lng": -115.76879
-    },
-    {
       "opis_id": 61968,
       "name": "FLYING J TRAVEL PLAZA #701",
       "address": "I-35, EXIT 33",
@@ -19156,50 +19102,6 @@
       "lng": -97.14363
     },
     {
-      "opis_id": 61978,
-      "name": "PETRO-CANADA",
-      "address": "HWY 247",
-      "city": "Etobicoke",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 3.5617793,
-      "lat": 43.64415,
-      "lng": -79.56985
-    },
-    {
-      "opis_id": 61983,
-      "name": "PETRO-CANADA",
-      "address": "HWY 35",
-      "city": "Orono",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 3.59147696,
-      "lat": 43.97503,
-      "lng": -78.61267
-    },
-    {
-      "opis_id": 61996,
-      "name": "PETRO-CANADA",
-      "address": "HWY-402, EXIT 9 & CR-22",
-      "city": "Sarnia",
-      "state": "ON",
-      "rack_id": "620",
-      "price": 3.31041527,
-      "lat": 42.97866,
-      "lng": -82.40407
-    },
-    {
-      "opis_id": 61998,
-      "name": "PETRO-CANADA",
-      "address": "HWY 417",
-      "city": "Gloucester",
-      "state": "ON",
-      "rack_id": "400",
-      "price": 3.72804545,
-      "lat": 45.35,
-      "lng": -75.63333
-    },
-    {
       "opis_id": 62008,
       "name": "LOVES TRAVEL STOP #366",
       "address": "I-81, EXIT 90",
@@ -19209,17 +19111,6 @@
       "price": 3.85733333,
       "lat": 40.4137,
       "lng": -76.4783
-    },
-    {
-      "opis_id": 62016,
-      "name": "PETRO-CANADA",
-      "address": "HWY-400, EXIT 29 & HWY-407, EXIT 67",
-      "city": "Concord",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 3.3668422,
-      "lat": 43.80011,
-      "lng": -79.48291
     },
     {
       "opis_id": 62075,
@@ -24183,17 +24074,6 @@
       "lng": -107.58172
     },
     {
-      "opis_id": 64524,
-      "name": "FLYING J TRAVEL PLAZA #790",
-      "address": "ST 401, EXIT 579",
-      "city": "Napanee",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 4.61898985,
-      "lat": 44.25012,
-      "lng": -76.94944
-    },
-    {
       "opis_id": 64525,
       "name": "PILOT TRAVEL CENTERS #3",
       "address": "I-80, EXIT 223",
@@ -24753,28 +24633,6 @@
       "price": 3.28566666,
       "lat": 34.7698,
       "lng": -84.97022
-    },
-    {
-      "opis_id": 64689,
-      "name": "FLYING J TRAVEL PLAZA #789",
-      "address": "HWY 401",
-      "city": "London",
-      "state": "ON",
-      "rack_id": "200",
-      "price": 3.9516535,
-      "lat": 42.98339,
-      "lng": -81.23304
-    },
-    {
-      "opis_id": 64702,
-      "name": "FLYING J TRAVEL PLAZA #846",
-      "address": "HWY 9 & HWY 36",
-      "city": "Hanna",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.953094,
-      "lat": 51.63343,
-      "lng": -111.90181
     },
     {
       "opis_id": 64706,
@@ -27142,50 +27000,6 @@
       "lng": -97.14307
     },
     {
-      "opis_id": 65463,
-      "name": "FLYING J CARDLOCK #825",
-      "address": "HWY 403, EXIT 41",
-      "city": "Brantford",
-      "state": "ON",
-      "rack_id": "430",
-      "price": 4.59114784,
-      "lat": 43.1334,
-      "lng": -80.26636
-    },
-    {
-      "opis_id": 65469,
-      "name": "PETRO-CANADA",
-      "address": "BURLINGTON & PARKDALE/WINDEMER",
-      "city": "Hamilton",
-      "state": "ON",
-      "rack_id": "430",
-      "price": 3.59147696,
-      "lat": 43.25011,
-      "lng": -79.84963
-    },
-    {
-      "opis_id": 65476,
-      "name": "PETRO-CANADA",
-      "address": "HWY 401, EXIT 186",
-      "city": "London",
-      "state": "ON",
-      "rack_id": "200",
-      "price": 3.31285191,
-      "lat": 42.98339,
-      "lng": -81.23304
-    },
-    {
-      "opis_id": 65484,
-      "name": "FLYING J #865",
-      "address": "HWY 1/HWY 401",
-      "city": "Pickering",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 4.45193778,
-      "lat": 43.90012,
-      "lng": -79.13289
-    },
-    {
       "opis_id": 65490,
       "name": "PILOT TRAVEL CENTER #422",
       "address": "I-85, EXIT 41 & US-29",
@@ -27206,17 +27020,6 @@
       "price": 3.859,
       "lat": 33.61568,
       "lng": -83.0746
-    },
-    {
-      "opis_id": 65496,
-      "name": "FLYING J #463",
-      "address": "HWY 402 EXIT 25",
-      "city": "Wyoming",
-      "state": "ON",
-      "rack_id": "620",
-      "price": 4.45193778,
-      "lat": 42.95008,
-      "lng": -82.11651
     },
     {
       "opis_id": 65513,
@@ -28319,28 +28122,6 @@
       "lng": -96.5486
     },
     {
-      "opis_id": 65897,
-      "name": "PETRO-CANADA",
-      "address": "61ST AVE SE & 52ND ST SE",
-      "city": "Calgary",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 3.84818769,
-      "lat": 51.05011,
-      "lng": -114.08529
-    },
-    {
-      "opis_id": 65901,
-      "name": "PETRO-CANADA",
-      "address": "TCH-16, EXIT 383",
-      "city": "Edmonton",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.78372948,
-      "lat": 53.55014,
-      "lng": -113.46871
-    },
-    {
       "opis_id": 65909,
       "name": "7-Eleven/7FLEET #40496",
       "address": "I-81, EXIT 47 & SR-12",
@@ -28407,17 +28188,6 @@
       "lng": -90.04898
     },
     {
-      "opis_id": 65921,
-      "name": "PETRO-CANADA",
-      "address": "TCH-2, EXIT 450 & HWY 126",
-      "city": "Moncton",
-      "state": "NB",
-      "rack_id": "600",
-      "price": 3.92467152,
-      "lat": 46.09454,
-      "lng": -64.7965
-    },
-    {
       "opis_id": 65935,
       "name": "MAIN ST JUNCTION",
       "address": "SR-14 & SR-15",
@@ -28427,17 +28197,6 @@
       "price": 3.099,
       "lat": 33.12374,
       "lng": -89.05506
-    },
-    {
-      "opis_id": 65939,
-      "name": "PETRO-CANADA",
-      "address": "TCH-1, EXIT 366",
-      "city": "Kamloops",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 4.34376461,
-      "lat": 50.66648,
-      "lng": -120.3192
     },
     {
       "opis_id": 65962,
@@ -29408,17 +29167,6 @@
       "lng": -96.36996
     },
     {
-      "opis_id": 66167,
-      "name": "PETRO-CANADA",
-      "address": "HWY-2 & HWY-19/HWY-625",
-      "city": "Nisku",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.72969139,
-      "lat": 53.33343,
-      "lng": -113.53531
-    },
-    {
       "opis_id": 66172,
       "name": "Timewise Food Store #163",
       "address": "I-35, EXIT 8",
@@ -29551,28 +29299,6 @@
       "lng": -98.14417
     },
     {
-      "opis_id": 66190,
-      "name": "PETRO-CANADA",
-      "address": "HWY 1 EXIT 44",
-      "city": "Coquitlam",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 4.53546381,
-      "lat": 49.2846,
-      "lng": -122.78217
-    },
-    {
-      "opis_id": 66193,
-      "name": "PETRO-CANADA",
-      "address": "ST 97",
-      "city": "Fort Nelson",
-      "state": "BC",
-      "rack_id": "850",
-      "price": 4.73383969,
-      "lat": 58.80533,
-      "lng": -122.7002
-    },
-    {
       "opis_id": 66195,
       "name": "MOBIL",
       "address": "I-495, EXIT 26 & SR-62",
@@ -29604,39 +29330,6 @@
       "price": 3.159,
       "lat": 33.56375,
       "lng": -81.80789
-    },
-    {
-      "opis_id": 66203,
-      "name": "PETRO-CANADA",
-      "address": "TCH-16 & HWY-97",
-      "city": "Prince George",
-      "state": "BC",
-      "rack_id": "850",
-      "price": 4.28677748,
-      "lat": 53.9166,
-      "lng": -122.75301
-    },
-    {
-      "opis_id": 66217,
-      "name": "PETRO-CANADA",
-      "address": "I-16",
-      "city": "Hinton",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.78372948,
-      "lat": 53.40009,
-      "lng": -117.58567
-    },
-    {
-      "opis_id": 66219,
-      "name": "PETRO-CANADA",
-      "address": "HWY-3",
-      "city": "Lethbridge",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 3.92380534,
-      "lat": 49.69999,
-      "lng": -112.81856
     },
     {
       "opis_id": 66221,
@@ -30000,17 +29693,6 @@
       "price": 4.359,
       "lat": 41.50343,
       "lng": -74.01042
-    },
-    {
-      "opis_id": 66279,
-      "name": "PETRO-CANADA",
-      "address": "ST 11A & TAYLOR DRIVE",
-      "city": "Red Deer",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.59147696,
-      "lat": 52.26682,
-      "lng": -113.802
     },
     {
       "opis_id": 66284,
@@ -30651,17 +30333,6 @@
       "lng": -83.76295
     },
     {
-      "opis_id": 66391,
-      "name": "FLYING J CARDLOCK #824",
-      "address": "HWY 43 & W MOUNTAIN RD",
-      "city": "Whitecourt",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.84172595,
-      "lat": 54.15015,
-      "lng": -115.68548
-    },
-    {
       "opis_id": 66392,
       "name": "MISSILE MART #10",
       "address": "I-40, EXIT 161",
@@ -30781,17 +30452,6 @@
       "price": 3.56233333,
       "lat": 36.39571,
       "lng": -76.9319
-    },
-    {
-      "opis_id": 66418,
-      "name": "FLYING J CARDLOCK #818",
-      "address": "HWY 16",
-      "city": "Edson",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.7303579,
-      "lat": 53.58345,
-      "lng": -116.43559
     },
     {
       "opis_id": 66420,
@@ -32686,39 +32346,6 @@
       "lng": -100.43704
     },
     {
-      "opis_id": 66827,
-      "name": "FLYING J #860",
-      "address": "QEW, EXIT 5",
-      "city": "Fort Erie",
-      "state": "ON",
-      "rack_id": "430",
-      "price": 5.1758301,
-      "lat": 42.90012,
-      "lng": -78.93286
-    },
-    {
-      "opis_id": 66829,
-      "name": "KINGSTON CARDLOCK",
-      "address": "HWY 401, EXIT 611",
-      "city": "Kingston",
-      "state": "ON",
-      "rack_id": "410",
-      "price": 3.39394131,
-      "lat": 44.22976,
-      "lng": -76.48098
-    },
-    {
-      "opis_id": 66831,
-      "name": "PETRO-CANADA",
-      "address": "HWY 17/ 69",
-      "city": "Sudbury",
-      "state": "ON",
-      "rack_id": "460",
-      "price": 3.47746734,
-      "lat": 46.49,
-      "lng": -80.99001
-    },
-    {
       "opis_id": 66833,
       "name": "STRIPES #5148",
       "address": "US-281",
@@ -32739,17 +32366,6 @@
       "price": 3.339,
       "lat": 40.90448,
       "lng": -89.03452
-    },
-    {
-      "opis_id": 66836,
-      "name": "FLYING J TRAVEL PLAZA #786",
-      "address": "HWY 16",
-      "city": "Sherwood Park",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.39625375,
-      "lat": 53.51684,
-      "lng": -113.3187
     },
     {
       "opis_id": 66838,
@@ -32882,17 +32498,6 @@
       "price": 3.469,
       "lat": 33.30616,
       "lng": -111.84125
-    },
-    {
-      "opis_id": 66859,
-      "name": "FLYING J TRAVEL PLAZA #791",
-      "address": "HWY-11/HWY-12",
-      "city": "Saskatoon",
-      "state": "SK",
-      "rack_id": "575",
-      "price": 4.51093964,
-      "lat": 52.13238,
-      "lng": -106.66892
     },
     {
       "opis_id": 66862,
@@ -33445,28 +33050,6 @@
       "lng": -77.04358
     },
     {
-      "opis_id": 66946,
-      "name": "FLYING J TRAVEL PLAZA #788",
-      "address": "TCH-1 & HWY-334",
-      "city": "Headingley",
-      "state": "MB",
-      "rack_id": "900",
-      "price": 4.61898985,
-      "lat": 49.8753,
-      "lng": -97.40896
-    },
-    {
-      "opis_id": 66947,
-      "name": "FLYING J TRAVEL PLAZA #804",
-      "address": "HWY 101,  HWY 90",
-      "city": "Winnipeg",
-      "state": "MB",
-      "rack_id": "900",
-      "price": 4.61898985,
-      "lat": 49.8844,
-      "lng": -97.14704
-    },
-    {
       "opis_id": 66948,
       "name": "CIRCLE K #4707618",
       "address": "I-481, EXIT 8 & CR-82",
@@ -33542,17 +33125,6 @@
       "price": 3.789,
       "lat": 35.61507,
       "lng": -87.03528
-    },
-    {
-      "opis_id": 66958,
-      "name": "FLYING J FUEL STOP #813",
-      "address": "HWY 2",
-      "city": "Airdrie",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.39722401,
-      "lat": 51.30011,
-      "lng": -114.03528
     },
     {
       "opis_id": 66959,
@@ -33632,17 +33204,6 @@
       "lng": -83.56381
     },
     {
-      "opis_id": 66967,
-      "name": "FLYING J #461",
-      "address": "HWY-401, EXIT 56 & HWY-42",
-      "city": "Tilbury",
-      "state": "ON",
-      "rack_id": "620",
-      "price": 4.45193778,
-      "lat": 42.26679,
-      "lng": -82.43311
-    },
-    {
       "opis_id": 66968,
       "name": "FLYING J TRAVEL PLAZA #675",
       "address": "US-136 & SR-27",
@@ -33665,105 +33226,6 @@
       "lng": -117.42908
     },
     {
-      "opis_id": 66973,
-      "name": "FLYING J TRAVEL PLAZA #835",
-      "address": "HWY 59 & WARMAN RD",
-      "city": "Winnipeg",
-      "state": "MB",
-      "rack_id": "900",
-      "price": 4.61898985,
-      "lat": 49.8844,
-      "lng": -97.14704
-    },
-    {
-      "opis_id": 66976,
-      "name": "FLYING J FUEL STOP #799",
-      "address": "HWY 1, LICKMAN EXIT",
-      "city": "Chilliwack",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 4.7303579,
-      "lat": 49.16638,
-      "lng": -121.95257
-    },
-    {
-      "opis_id": 66977,
-      "name": "FLYING J TRAVEL PLAZA #827",
-      "address": "HWY 1",
-      "city": "Abbotsford",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 4.7303579,
-      "lat": 49.05798,
-      "lng": -122.25257
-    },
-    {
-      "opis_id": 66978,
-      "name": "FLYING J FUEL STOP #805",
-      "address": "HWY 27 & ALBION RD",
-      "city": "Etobicoke",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 4.45193778,
-      "lat": 43.64415,
-      "lng": -79.56985
-    },
-    {
-      "opis_id": 66979,
-      "name": "FLYING J CARDLOCK #820",
-      "address": "HWY 40 S",
-      "city": "Grande Prairie",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 5.00877802,
-      "lat": 55.16667,
-      "lng": -118.80271
-    },
-    {
-      "opis_id": 66981,
-      "name": "FLYING J CARDLOCK #830",
-      "address": "ALASKY HWYN & 17TH ST",
-      "city": "Dawson Creek",
-      "state": "BC",
-      "rack_id": "80",
-      "price": 5.1758301,
-      "lat": 55.75984,
-      "lng": -120.2403
-    },
-    {
-      "opis_id": 66983,
-      "name": "FLYING J FUEL STOP #801",
-      "address": "HWY 97 SOUTH",
-      "city": "Prince George",
-      "state": "BC",
-      "rack_id": "850",
-      "price": 4.953094,
-      "lat": 53.9166,
-      "lng": -122.75301
-    },
-    {
-      "opis_id": 66984,
-      "name": "FLYING J TRAVEL PLAZA #807",
-      "address": "HWY 401",
-      "city": "Mississauga",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 4.45193778,
-      "lat": 43.5789,
-      "lng": -79.6583
-    },
-    {
-      "opis_id": 66986,
-      "name": "FLYING J CARDLOCK #832",
-      "address": "HWY 1",
-      "city": "New Westminster",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 5.1758301,
-      "lat": 49.20678,
-      "lng": -122.91092
-    },
-    {
       "opis_id": 66987,
       "name": "LOVES TRAVEL STOP #354",
       "address": "US-78 & I-20, EXIT 172",
@@ -33773,39 +33235,6 @@
       "price": 3.849,
       "lat": 33.47069,
       "lng": -82.50457
-    },
-    {
-      "opis_id": 66988,
-      "name": "FLYING J CARDLOCK #821",
-      "address": "HWY-3 & HWY-4",
-      "city": "Lethbridge",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.61898985,
-      "lat": 49.69999,
-      "lng": -112.81856
-    },
-    {
-      "opis_id": 66991,
-      "name": "FLYING J TRAVEL PLAZA #793",
-      "address": "HWY 1",
-      "city": "Calgary",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.39722401,
-      "lat": 51.05011,
-      "lng": -114.08529
-    },
-    {
-      "opis_id": 66992,
-      "name": "FLYING J CARDLOCK #814",
-      "address": "HWY 1",
-      "city": "Calgary",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.59114784,
-      "lat": 51.05011,
-      "lng": -114.08529
     },
     {
       "opis_id": 66993,
@@ -33852,17 +33281,6 @@
       "lng": -93.28684
     },
     {
-      "opis_id": 67007,
-      "name": "FLYING J TRAVEL PLAZA #795",
-      "address": "HWY 2",
-      "city": "Nisku",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.39625375,
-      "lat": 53.33343,
-      "lng": -113.53531
-    },
-    {
       "opis_id": 67008,
       "name": "TA ST LOUIS EAST TRAVEL CENTER",
       "address": "I-55, EXIT 18",
@@ -33885,94 +33303,6 @@
       "lng": -93.37937
     },
     {
-      "opis_id": 67011,
-      "name": "FLYING J CARDLOCK #844",
-      "address": "HWY 16",
-      "city": "Yorkton",
-      "state": "SK",
-      "rack_id": "550",
-      "price": 4.89740997,
-      "lat": 51.2167,
-      "lng": -102.46766
-    },
-    {
-      "opis_id": 67014,
-      "name": "FLYING J FUEL STOP #803",
-      "address": "HWY 1 EAST",
-      "city": "Portage La Prairie",
-      "state": "MB",
-      "rack_id": "900",
-      "price": 4.61898985,
-      "lat": 49.97282,
-      "lng": -98.29263
-    },
-    {
-      "opis_id": 67016,
-      "name": "FLYING J CARDLOCK #842",
-      "address": "HWY 11",
-      "city": "Regina",
-      "state": "SK",
-      "rack_id": "550",
-      "price": 4.7303579,
-      "lat": 50.45008,
-      "lng": -104.6178
-    },
-    {
-      "opis_id": 67018,
-      "name": "FLYING J CARDLOCK #822",
-      "address": "HWY 16",
-      "city": "Lloydminster",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.56330583,
-      "lat": 53.27237,
-      "lng": -110.02256
-    },
-    {
-      "opis_id": 67019,
-      "name": "FLYING J CARDLOCK #829",
-      "address": "HWY 3",
-      "city": "Creston",
-      "state": "BC",
-      "rack_id": "50",
-      "price": 5.14798808,
-      "lat": 49.09987,
-      "lng": -116.50211
-    },
-    {
-      "opis_id": 67020,
-      "name": "FLYING J CARDLOCK #828",
-      "address": "HWY 95A",
-      "city": "Cranbrook",
-      "state": "BC",
-      "rack_id": "50",
-      "price": 5.00877802,
-      "lat": 49.49991,
-      "lng": -115.76879
-    },
-    {
-      "opis_id": 67024,
-      "name": "FLYING J FUEL STOP #811",
-      "address": "HWY-1",
-      "city": "Moose Jaw",
-      "state": "SK",
-      "rack_id": "550",
-      "price": 4.61898985,
-      "lat": 50.40005,
-      "lng": -105.53445
-    },
-    {
-      "opis_id": 67027,
-      "name": "FLYING J FUEL STOP #806",
-      "address": "HWY 11",
-      "city": "Kapuskasing",
-      "state": "ON",
-      "rack_id": "460",
-      "price": 5.28719815,
-      "lat": 49.41694,
-      "lng": -82.43308
-    },
-    {
       "opis_id": 67030,
       "name": "LOVES TRAVEL STOP #337",
       "address": "I-90 & I-35, EXIT 11",
@@ -33982,17 +33312,6 @@
       "price": 4.089,
       "lat": 43.64801,
       "lng": -93.36827
-    },
-    {
-      "opis_id": 67031,
-      "name": "FLYING J CARDLOCK #798",
-      "address": "HWY 91",
-      "city": "Delta",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 5.1758301,
-      "lat": 49.08917,
-      "lng": -123.05322
     },
     {
       "opis_id": 67034,
@@ -34081,17 +33400,6 @@
       "price": 3.064,
       "lat": 43.70943,
       "lng": -98.0298
-    },
-    {
-      "opis_id": 67049,
-      "name": "FLYING J TRAVEL PLAZA #785",
-      "address": "HWY 2, EXIT 240",
-      "city": "Calgary",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.59114784,
-      "lat": 51.05011,
-      "lng": -114.08529
     },
     {
       "opis_id": 67051,
@@ -35744,28 +35052,6 @@
       "lng": -86.95692
     },
     {
-      "opis_id": 67327,
-      "name": "FLYING J #796",
-      "address": "QEW 2, EXIT 401",
-      "city": "Red Deer",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.51093964,
-      "lat": 52.26682,
-      "lng": -113.802
-    },
-    {
-      "opis_id": 67328,
-      "name": "FLYING J #792",
-      "address": "TCH 1 & HWY-542",
-      "city": "Brooks",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.7303579,
-      "lat": 50.58341,
-      "lng": -111.88509
-    },
-    {
       "opis_id": 67329,
       "name": "LOVES TRAVEL STOP #387",
       "address": "I-85, EXIT 4",
@@ -36149,17 +35435,6 @@
       "price": 3.529,
       "lat": 41.44894,
       "lng": -82.70796
-    },
-    {
-      "opis_id": 67389,
-      "name": "COUCHE-TARD",
-      "address": "H-20, EXIT 145",
-      "city": "Saint-Liboire",
-      "state": "QC",
-      "rack_id": "300",
-      "price": 4.7303579,
-      "lat": 45.65068,
-      "lng": -72.76348
     },
     {
       "opis_id": 67391,
@@ -36633,270 +35908,6 @@
       "price": 3.33566666,
       "lat": 35.24008,
       "lng": -85.8397
-    },
-    {
-      "opis_id": 67453,
-      "name": "PETRO-CANADA",
-      "address": "HWY 63 N",
-      "city": "Fort Mcmurray",
-      "state": "AB",
-      "rack_id": "85",
-      "price": 3.81157149,
-      "lat": 56.72676,
-      "lng": -111.38103
-    },
-    {
-      "opis_id": 67455,
-      "name": "PETRO-CANADA",
-      "address": "HWY 16 E",
-      "city": "Lloydminster",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.95078155,
-      "lat": 53.27237,
-      "lng": -110.02256
-    },
-    {
-      "opis_id": 67459,
-      "name": "PETRO-CANADA",
-      "address": "HWY 43",
-      "city": "Valleyview",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.67317193,
-      "lat": 55.06673,
-      "lng": -117.28585
-    },
-    {
-      "opis_id": 67460,
-      "name": "PETRO-CANADA",
-      "address": "HWY 1",
-      "city": "Abbotsford",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 4.09933844,
-      "lat": 49.05798,
-      "lng": -122.25257
-    },
-    {
-      "opis_id": 67463,
-      "name": "PETRO-CANADA",
-      "address": "HWY 1, EXIT 109 N",
-      "city": "Chilliwack",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 4.00941454,
-      "lat": 49.16638,
-      "lng": -121.95257
-    },
-    {
-      "opis_id": 67469,
-      "name": "PETRO-CANADA",
-      "address": "HWY 1 N",
-      "city": "Brandon",
-      "state": "MB",
-      "rack_id": "900",
-      "price": 3.56361446,
-      "lat": 49.84692,
-      "lng": -99.95306
-    },
-    {
-      "opis_id": 67476,
-      "name": "PETRO-CANADA",
-      "address": "HWY 401, EXIT 275 N",
-      "city": "Kitchener",
-      "state": "ON",
-      "rack_id": "430",
-      "price": 3.33899404,
-      "lat": 43.42537,
-      "lng": -80.5112
-    },
-    {
-      "opis_id": 67477,
-      "name": "PETRO-CANADA",
-      "address": "HWY 7 N",
-      "city": "Brampton",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 3.39643942,
-      "lat": 43.68341,
-      "lng": -79.76633
-    },
-    {
-      "opis_id": 67478,
-      "name": "PETRO-CANADA",
-      "address": "HWY 601 N",
-      "city": "Dryden",
-      "state": "ON",
-      "rack_id": "900",
-      "price": 3.97950166,
-      "lat": 49.78334,
-      "lng": -92.75032
-    },
-    {
-      "opis_id": 67484,
-      "name": "PETRO-CANADA",
-      "address": "HWY 1 & HWY 207",
-      "city": "Dugald",
-      "state": "MB",
-      "rack_id": "900",
-      "price": 3.56099338,
-      "lat": 49.8861,
-      "lng": -96.83872
-    },
-    {
-      "opis_id": 67500,
-      "name": "PETRO-CANADA",
-      "address": "HWY 63",
-      "city": "Fort Mcmurray",
-      "state": "AB",
-      "rack_id": "85",
-      "price": 3.90457465,
-      "lat": 56.72676,
-      "lng": -111.38103
-    },
-    {
-      "opis_id": 67503,
-      "name": "PETRO-CANADA",
-      "address": "HWY-43",
-      "city": "Grande Prairie",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.67317193,
-      "lat": 55.16667,
-      "lng": -118.80271
-    },
-    {
-      "opis_id": 67506,
-      "name": "PETRO-CANADA",
-      "address": "HWY 2, EXIT 268",
-      "city": "Calgary",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 3.86725552,
-      "lat": 51.05011,
-      "lng": -114.08529
-    },
-    {
-      "opis_id": 67508,
-      "name": "PETRO-CANADA",
-      "address": "HWY-15",
-      "city": "Fort Saskatchewan",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 3.56361446,
-      "lat": 53.69814,
-      "lng": -113.21382
-    },
-    {
-      "opis_id": 67540,
-      "name": "PETRO-CANADA",
-      "address": "HWY-97, SMITH AVE EXIT",
-      "city": "Quesnel",
-      "state": "BC",
-      "rack_id": "850",
-      "price": 4.45292033,
-      "lat": 52.97842,
-      "lng": -122.4931
-    },
-    {
-      "opis_id": 67543,
-      "name": "PETRO-CANADA",
-      "address": "HWY 97",
-      "city": "Fort St John",
-      "state": "BC",
-      "rack_id": "850",
-      "price": 4.22920168,
-      "lat": 56.24988,
-      "lng": -120.85292
-    },
-    {
-      "opis_id": 67550,
-      "name": "PETRO-CANADA",
-      "address": "QEW EXIT 88/89",
-      "city": "Hamilton",
-      "state": "ON",
-      "rack_id": "430",
-      "price": 3.58883539,
-      "lat": 43.25011,
-      "lng": -79.84963
-    },
-    {
-      "opis_id": 67556,
-      "name": "PETRO-CANADA",
-      "address": "HWY 401, EXIT 611",
-      "city": "Kingston",
-      "state": "ON",
-      "rack_id": "410",
-      "price": 3.48002694,
-      "lat": 44.22976,
-      "lng": -76.48098
-    },
-    {
-      "opis_id": 67560,
-      "name": "PETRO-CANADA",
-      "address": "HWY-401, EXIT 320 & HWY-8",
-      "city": "Milton",
-      "state": "ON",
-      "rack_id": "970",
-      "price": 3.39394131,
-      "lat": 43.51681,
-      "lng": -79.88294
-    },
-    {
-      "opis_id": 67566,
-      "name": "CIRCLE K",
-      "address": "HWYY 407, EXIT 48",
-      "city": "Mississauga",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 3.22688923,
-      "lat": 43.5789,
-      "lng": -79.6583
-    },
-    {
-      "opis_id": 67568,
-      "name": "PETRO-CANADA",
-      "address": "HWY 403, EXIT 109",
-      "city": "Burlington",
-      "state": "ON",
-      "rack_id": "970",
-      "price": 3.31041527,
-      "lat": 43.38621,
-      "lng": -79.83713
-    },
-    {
-      "opis_id": 67570,
-      "name": "PETRO-CANADA",
-      "address": "HWY-401, EXIT 328 & HWY-3",
-      "city": "Hornby",
-      "state": "ON",
-      "rack_id": "970",
-      "price": 3.33899404,
-      "lat": 43.56917,
-      "lng": -79.84194
-    },
-    {
-      "opis_id": 67571,
-      "name": "PETRO-CANADA",
-      "address": "HWY 401, EXIT 14",
-      "city": "Windsor",
-      "state": "ON",
-      "rack_id": "620",
-      "price": 3.31114588,
-      "lat": 42.30008,
-      "lng": -83.01654
-    },
-    {
-      "opis_id": 67603,
-      "name": "FLYING J #862",
-      "address": "HWY 401, EXIT 268",
-      "city": "Ayr",
-      "state": "ON",
-      "rack_id": "200",
-      "price": 4.45193778,
-      "lat": 43.2834,
-      "lng": -80.44968
     },
     {
       "opis_id": 67612,
@@ -37975,17 +36986,6 @@
       "price": 3.499,
       "lat": 37.937,
       "lng": -86.90221
-    },
-    {
-      "opis_id": 67769,
-      "name": "PETRO-CANADA",
-      "address": "HWY 1",
-      "city": "Whitehorse",
-      "state": "YT",
-      "rack_id": "503",
-      "price": 3.92582703,
-      "lat": 60.71611,
-      "lng": -135.05375
     },
     {
       "opis_id": 67771,
@@ -40210,17 +39210,6 @@
       "lng": -86.48243
     },
     {
-      "opis_id": 68283,
-      "name": "FLYING J# 852",
-      "address": "HWY-401, EXIT 814 & HWY-15",
-      "city": "Lancaster",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 4.7303579,
-      "lat": 45.14179,
-      "lng": -74.50346
-    },
-    {
       "opis_id": 68290,
       "name": "WALTON TRUCK STOP",
       "address": "US-78/SR-10 & SR-83",
@@ -41145,17 +40134,6 @@
       "lng": -94.12881
     },
     {
-      "opis_id": 68482,
-      "name": "PETRO-CANADA",
-      "address": "HWY 91",
-      "city": "Delta",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 4.3415277,
-      "lat": 49.08917,
-      "lng": -123.05322
-    },
-    {
       "opis_id": 68493,
       "name": "FAST TRACK 427",
       "address": "I-10, EXIT 225/US-19",
@@ -41629,39 +40607,6 @@
       "lng": -94.51328
     },
     {
-      "opis_id": 68634,
-      "name": "PETRO-CANADA",
-      "address": "HWY-111, EXIT 3",
-      "city": "Dartmouth",
-      "state": "NS",
-      "rack_id": "100",
-      "price": 3.87010202,
-      "lat": 44.67134,
-      "lng": -63.57719
-    },
-    {
-      "opis_id": 68639,
-      "name": "PETRO-CANADA",
-      "address": "QEW-2",
-      "city": "Calgary",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 3.72804545,
-      "lat": 51.05011,
-      "lng": -114.08529
-    },
-    {
-      "opis_id": 68641,
-      "name": "PETRO-CANADA",
-      "address": "HWY-37",
-      "city": "Kitwanga",
-      "state": "BC",
-      "rack_id": "850",
-      "price": 4.48076848,
-      "lat": 55.09971,
-      "lng": -128.07026
-    },
-    {
       "opis_id": 68642,
       "name": "EXXON SANDY RIDGE MART",
       "address": "I-40/US-421, EXIT 208",
@@ -41979,17 +40924,6 @@
       "price": 3.43733333,
       "lat": 31.99735,
       "lng": -102.07791
-    },
-    {
-      "opis_id": 68733,
-      "name": "PETRO-CANADA",
-      "address": "TCH/HWY 11",
-      "city": "Cochrane",
-      "state": "ON",
-      "rack_id": "460",
-      "price": 3.70020344,
-      "lat": 49.06689,
-      "lng": -81.03307
     },
     {
       "opis_id": 68734,
@@ -42397,17 +41331,6 @@
       "price": 3.08233333,
       "lat": 31.56544,
       "lng": -91.42595
-    },
-    {
-      "opis_id": 68855,
-      "name": "FLYING J #861",
-      "address": "TCH 1, EXIT 168",
-      "city": "Hope",
-      "state": "BC",
-      "rack_id": "800",
-      "price": 5.12014607,
-      "lat": 49.38299,
-      "lng": -121.44144
     },
     {
       "opis_id": 68856,
@@ -43508,17 +42431,6 @@
       "price": 3.449,
       "lat": 31.42291,
       "lng": -103.49323
-    },
-    {
-      "opis_id": 69032,
-      "name": "FLYING J #866",
-      "address": "HIGHWAY 11/17",
-      "city": "Pass Lake",
-      "state": "ON",
-      "rack_id": "700",
-      "price": 4.3415277,
-      "lat": 48.56459,
-      "lng": -88.7283
     },
     {
       "opis_id": 69036,
@@ -45050,17 +43962,6 @@
       "lng": -90.81291
     },
     {
-      "opis_id": 69295,
-      "name": "FLYING J #864",
-      "address": "HWY 11 S & RAILWAY ST",
-      "city": "Davidson",
-      "state": "SK",
-      "rack_id": "550",
-      "price": 4.89740997,
-      "lat": 51.26676,
-      "lng": -105.98449
-    },
-    {
       "opis_id": 69296,
       "name": "KWIK TRIP #234",
       "address": "I-35, EXIT 239",
@@ -45424,17 +44325,6 @@
       "lng": -86.52639
     },
     {
-      "opis_id": 69359,
-      "name": "PETRO-CANADA",
-      "address": "TCH",
-      "city": "Medicine Hat",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.09179735,
-      "lat": 50.03928,
-      "lng": -110.67661
-    },
-    {
       "opis_id": 69362,
       "name": "HART MARATHON",
       "address": "US-31",
@@ -45510,17 +44400,6 @@
       "price": 3.229,
       "lat": 40.68,
       "lng": -96.5064
-    },
-    {
-      "opis_id": 69383,
-      "name": "PETRO-CANADA",
-      "address": "ALASKA HWY, MILE 635",
-      "city": "Watson Lake",
-      "state": "YT",
-      "rack_id": "850",
-      "price": 4.4900174,
-      "lat": 60.06349,
-      "lng": -128.70893
     },
     {
       "opis_id": 69384,
@@ -46821,17 +45700,6 @@
       "lng": -84.53744
     },
     {
-      "opis_id": 69586,
-      "name": "FLYING J #853",
-      "address": "TCH-17",
-      "city": "Sault Ste Marie",
-      "state": "ON",
-      "rack_id": "460",
-      "price": 4.45193778,
-      "lat": 46.51677,
-      "lng": -84.33325
-    },
-    {
       "opis_id": 69587,
       "name": "LAMBOS #3",
       "address": "I-57, EXIT 190A & SR-16",
@@ -47160,17 +46028,6 @@
       "price": 2.80233333,
       "lat": 31.59234,
       "lng": -106.22414
-    },
-    {
-      "opis_id": 69634,
-      "name": "FLYING J #863",
-      "address": "HWY 1 & HWY 46",
-      "city": "Balgonie",
-      "state": "SK",
-      "rack_id": "550",
-      "price": 4.5076218,
-      "lat": 50.48338,
-      "lng": -104.26778
     },
     {
       "opis_id": 69636,
@@ -50836,17 +49693,6 @@
       "lng": -106.95618
     },
     {
-      "opis_id": 70161,
-      "name": "FLYING J #839",
-      "address": "HWY 75 & PR-305",
-      "city": "Ste Agathe",
-      "state": "MB",
-      "rack_id": "900",
-      "price": 4.25704369,
-      "lat": 49.56609,
-      "lng": -97.18395
-    },
-    {
       "opis_id": 70162,
       "name": "PILOT #1049",
       "address": "US-58",
@@ -51749,17 +50595,6 @@
       "lng": -86.0411
     },
     {
-      "opis_id": 70290,
-      "name": "FLYING J #868",
-      "address": "TCH 1",
-      "city": "Medicine Hat",
-      "state": "AB",
-      "rack_id": "50",
-      "price": 4.61898985,
-      "lat": 50.03928,
-      "lng": -110.67661
-    },
-    {
       "opis_id": 70291,
       "name": "LOVES TRAVEL STOP #723",
       "address": "I-80, EXIT 310 & CR-322",
@@ -52134,17 +50969,6 @@
       "lng": -79.99395
     },
     {
-      "opis_id": 70332,
-      "name": "FLYING J #1201",
-      "address": "HWY 10 & HWY 9",
-      "city": "Inglewood",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 4.20135966,
-      "lat": 43.78341,
-      "lng": -79.93295
-    },
-    {
       "opis_id": 70333,
       "name": "KWIK STAR #932",
       "address": "I-80, EXIT 143 & CR-S14",
@@ -52165,17 +50989,6 @@
       "price": 3.41566666,
       "lat": 42.61834,
       "lng": -89.37623
-    },
-    {
-      "opis_id": 70335,
-      "name": "PILOT #1200",
-      "address": "HWY 43",
-      "city": "Valleyview",
-      "state": "AB",
-      "rack_id": "80",
-      "price": 4.62238967,
-      "lat": 55.06673,
-      "lng": -117.28585
     },
     {
       "opis_id": 70336,
@@ -52209,17 +51022,6 @@
       "price": 3.34566666,
       "lat": 40.28422,
       "lng": -84.1555
-    },
-    {
-      "opis_id": 70339,
-      "name": "FLYING J #1197",
-      "address": "HWY 3",
-      "city": "Jaffray",
-      "state": "BC",
-      "rack_id": "50",
-      "price": 4.78604192,
-      "lat": 49.38324,
-      "lng": -115.30204
     },
     {
       "opis_id": 70340,
@@ -62485,17 +61287,6 @@
       "lng": -78.61417
     },
     {
-      "opis_id": 71602,
-      "name": "SHELL",
-      "address": "HWY-401, EXIT 10 & CR-11",
-      "city": "Oldcastle",
-      "state": "ON",
-      "rack_id": "620",
-      "price": 3.95078155,
-      "lat": 42.22667,
-      "lng": -82.95833
-    },
-    {
       "opis_id": 71603,
       "name": "FLYERS #3223",
       "address": "US-70/191",
@@ -66982,17 +65773,6 @@
       "price": 3.25566666,
       "lat": 33.19632,
       "lng": -80.01429
-    },
-    {
-      "opis_id": 72213,
-      "name": "PETRO-CANADA",
-      "address": "Hwy 89 & Hwy 400",
-      "city": "Cookstown",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 3.72886824,
-      "lat": 44.18341,
-      "lng": -79.69964
     },
     {
       "opis_id": 72215,
@@ -72394,17 +71174,6 @@
       "price": 3.46566666,
       "lat": 38.73056,
       "lng": -98.22811
-    },
-    {
-      "opis_id": 72917,
-      "name": "PETRO-CANADA",
-      "address": "HWY-407, EXIT 126 & CR-4",
-      "city": "Mississauga",
-      "state": "ON",
-      "rack_id": "720",
-      "price": 3.58962746,
-      "lat": 43.5789,
-      "lng": -79.6583
     },
     {
       "opis_id": 72918,

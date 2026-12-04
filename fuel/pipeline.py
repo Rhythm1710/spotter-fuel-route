@@ -238,6 +238,22 @@ def read_fuel_csv(path: str | Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def keep_us_stops(stops: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Keep the 50 states and DC. Drop Canadian provinces and anything else.
+
+    A city centroid in Ontario can sit a couple of miles from a Michigan
+    highway, so those stops would otherwise pull a US route across the border.
+    """
+    kept: list[dict] = []
+    dropped: list[dict] = []
+    for stop in stops:
+        if stop.get("state") in US_STATES:
+            kept.append(stop)
+        else:
+            dropped.append(stop)
+    return kept, dropped
+
+
 def geocode_stops(stops: list[dict], index: CityIndex) -> tuple[list[dict], list[dict]]:
     matched: list[dict] = []
     unmatched: list[dict] = []

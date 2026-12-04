@@ -12,8 +12,8 @@ A New York, NY to Los Angeles, CA trip measured against the public OSRM server:
 | Fuel bought | 229.39 gal |
 | Fuel burned | 279.39 gal (the extra 50 gal was already in the tank) |
 | Cost | **$693.26** across 16 stops |
-| External calls | 1 (OSRM only; both cities resolved offline) |
-| Latency, data already loaded | **950 ms** the first time, **51 ms** when the route is cached |
+| External calls | 1 (OSRM only; both cities resolved offline). Worst case for any request is 3. |
+| Latency, data already loaded | **1.1 s** in this run, **51 ms** when the route is cached. Almost all of the first number is the public router; the app's own work is about 50 ms. |
 
 Boston, MA to Providence, RI is 50.3 miles. The starting tank covers it, so the cost is $0.
 
@@ -49,15 +49,17 @@ There is no database migrate step. Stops are loaded from `data/stops.json` into 
 ## How a trip is planned
 
 1. Resolve start and finish. `City, ST` (or `City, State`) is looked up in the bundled city table. Anything else goes to Nominatim once and is cached. `{"lat", "lng"}` or a `"lat, lng"` string skips geocoding.
-2. **One** OSRM `route` request with `overview=full` returns the road distance and the polyline. A retry happens only if that call errors, so a successful trip never makes a second routing call. The route is cached for 24 hours, keyed by coordinates rounded to 4 decimals.
-3. Sample the polyline and query an in-memory KD-tree of the 6,738 stops. Each hit is projected onto the line to get a mile marker and a distance from the route. Stops outside the corridor are dropped.
+2. **One** OSRM `route` request with `overview=full` returns the road distance and the polyline. If that call fails and this request has not already called the geocoder, it is retried once. The route is cached for 24 hours, keyed by coordinates rounded to 4 decimals.
+3. Sample the polyline and query an in-memory KD-tree of the 6,626 US stops. Each hit is projected onto the line to get a mile marker and a distance from the route. Stops outside the corridor are dropped.
 4. Refuel. This is optimal for a finite tank when you may buy any amount up to full (the tests check it against an exhaustive search):
    - Drive to the cheapest stop the fuel already in the tank can reach. On a price tie, go to the farther one.
    - If a strictly cheaper stop is within a full tank, buy only enough to reach the nearest one.
    - Otherwise fill the tank, unless the finish itself is inside that tank, in which case buy only enough to get there. Fuel that would not be burned is not purchased.
    - If nothing reachable covers the next gap, stop and report it.
 
-The New York to Los Angeles plan shows the policy. Prices fall across the Midwest, so the truck buys modest amounts and keeps moving toward cheaper fuel, then takes a **full 50 gallons at $2.799** at Akal Travel Center in Waco, NE (mile 1,335, $139.95), the cheapest stop it can use. West of there prices rise, and the last purchase is in North Las Vegas. Several buys are only a gallon or two: the next stop is slightly cheaper and still in range, so paying more than that would cost more.
+The New York to Los Angeles plan shows the policy. Prices fall across the Midwest, so the truck buys modest amounts and keeps moving toward cheaper fuel, then takes a **full 50 gallons at $2.799** at Akal Travel Center in Waco, NE (mile 1,335, $139.95), the cheapest stop it can use. West of there prices rise, and the last purchase is in North Las Vegas.
+
+A small purchase is one of two things. Sometimes the next stop is slightly cheaper and still inside a full tank, so we buy only enough to reach it: 1.86 gallons at $2.927 in Omaha is just enough to get to Gretna at $2.921. Sometimes nothing cheaper is in range, and the buy is a top-up to a full tank: Lexington, NE is 1.26 gallons at $2.979, which fills the tank because the fuel ahead costs more. The plan minimizes fuel cost and does not charge anything for stopping, which is why this trip makes 16 stops. A per-stop penalty, or a minimum purchase, would skip those tiny buys and stop less often.
 
 Saved responses: `examples/nyc-los-angeles.json`, `examples/boston-providence.json`.
 
@@ -84,9 +86,9 @@ Saved responses: `examples/nyc-los-angeles.json`, `examples/boston-providence.js
 
 ## Data pipeline
 
-`data/fuel-prices.csv` is the source file: 8,151 rows, 6,738 unique OPIS ids, no coordinates. Columns are OPIS Truckstop ID, Truckstop Name, Address, City, State, Rack ID, and Retail Price.
+`data/fuel-prices.csv` is the source file: 8,151 rows, 6,738 unique OPIS ids, no coordinates. Columns are OPIS Truckstop ID, Truckstop Name, Address, City, State, Rack ID, and Retail Price. 112 of those ids are in Canada (AB, BC, MB, NB, NS, ON, QC, SK, YT).
 
-`python manage.py prepare_stops` deduplicates by OPIS id (lowest price wins) and geocodes each city/state **offline** against `data/us_cities.csv`. It writes `data/stops.json`. Request handling never geocodes a stop. The committed `stops.json` is the output of that command, so the server runs without regenerating it. The command exits non-zero if any city fails to match; the current file matches all 6,738.
+`python manage.py prepare_stops` deduplicates by OPIS id (lowest price wins), drops anything outside the 50 states and DC, and geocodes each remaining city/state **offline** against `data/us_cities.csv`. It writes `data/stops.json` (6,626 stops). Request handling never geocodes a stop. The committed `stops.json` is the output of that command, so the server runs without regenerating it. The command exits non-zero if any US city fails to match. Canadian stops are left out on purpose: Sarnia, ON is about two miles from Port Huron, MI, and a US route would otherwise send the truck across the border to buy fuel. The city table still contains Canada, so a Canadian place name can be recognized and rejected.
 
 `data/us_cities.csv` is populated places from [GeoNames](https://www.geonames.org/) (CC-BY 4.0), United States and Canada, one row per city and state, highest population kept. A handful of extra rows cover fuel-file spellings and towns GeoNames only records as an administrative seat (`New York` vs `New York City`, `Alburgh` vs `Alburg`, and similar). Rebuild from the GeoNames dumps with:
 
@@ -130,28 +132,33 @@ Name matching lowercases, strips punctuation, drops a leading "the", and treats 
 
 ## External calls
 
-| Input | Geocoder | Router |
-| --- | --- | --- |
-| `City, ST` that is in the city table (New York, Los Angeles, Boston, …) | 0 | 1 OSRM call |
-| lat/lng | 0 | 1 OSRM call |
-| A place the table does not know ("1600 Pennsylvania Ave") | 1 Nominatim call, then cached | 1 OSRM call |
-| Same trip again | 0 | 0 (route cache) |
+A request makes at most **3** external HTTP calls. OSRM is retried once only when this request has not already called the geocoder, so two Nominatim lookups cannot be stacked on top of a router retry.
 
-Stops are never geocoded at request time. A failed OSRM call is retried once. Nominatim is only the fallback, with a descriptive User-Agent, `countrycodes=us`, and a 7 day cache.
+| Input | Geocoder | Router | Worst case |
+| --- | --- | --- | --- |
+| `City, ST` in the city table (New York, Los Angeles, Boston, …) | 0 | 1, or 2 if that OSRM call fails | 2 |
+| lat/lng | 0 | 1, or 2 if OSRM fails | 2 |
+| One place the table does not know | 1 Nominatim | 1 OSRM, no retry | 2 |
+| Both places unknown ("1600 Pennsylvania Ave" and another street address) | 2 Nominatim | 1 OSRM, no retry | 3 |
+| Same trip again | 0 | 0 (route cache) | 0 |
+
+Stops are never geocoded at request time. Nominatim is only the fallback, with a descriptive User-Agent, `countrycodes=us`, and a 7 day cache.
 
 ## Performance
 
-The stop list and the KD-tree are built once per process (about 18 ms). The city table loads once (about 1.0 s) and is warmed on `runserver` startup, so a request does not pay for it. After that, a cross-country plan breaks down like this:
+The stop list and the KD-tree are built once per process (about 20 ms). The city table loads once (about 0.9 s). Both are loaded when the WSGI or ASGI app boots (`config/wsgi.py` and `config/asgi.py`), which covers gunicorn, uvicorn, and `runserver`. A request does not pay that cost. Tests and management commands do not import those entrypoints, so they skip it.
+
+After that, a cross-country plan on this machine broke down like this:
 
 | | First request | Cached route |
 | --- | --- | --- |
-| OSRM | 870 ms | 7 ms (disk cache read) |
-| Corridor search | 57 ms | 23 ms |
-| Geometry simplify | 16 ms | 15 ms |
-| Fuel plan | 0.5 ms | 0.5 ms |
-| **Total** | **950 ms** | **51 ms** |
+| OSRM | 944 ms | 8 ms (disk cache read) |
+| Corridor search | 77 ms | 23 ms |
+| Geometry simplify | 26 ms | 14 ms |
+| Fuel plan | 3 ms | 0.5 ms |
+| **Total** | **1,062 ms** | **51 ms** |
 
-The saved New York response is the cached call, so its `external_calls.total` is 0. The corridor search thins the router line to about one point per mile before projecting stops, which is why 6,738 stops and a 2,800 mile line stay in the tens of milliseconds. `X-Route-Time-Ms` echoes `timings_ms.total`.
+The first-request total moves with the public OSRM server. This run spent 944 ms in the router; the router alone has also been seen at about 1.4 s. The app's own work, once the process is warm, is about 50 ms (the cached column above, aside from reading the saved route). The saved New York response is that cached call, so its `external_calls.total` is 0. The corridor search thins the router line to about one point per mile before projecting stops, which is why 6,626 stops and a 2,800 mile line stay in the tens of milliseconds. `X-Route-Time-Ms` echoes `timings_ms.total`.
 
 ## Tests
 

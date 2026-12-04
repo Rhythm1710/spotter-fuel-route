@@ -2939,12 +2939,12 @@
   },
   "timings_ms": {
     "index_load": 0.0,
-    "geocode": 0.14,
+    "geocode": 0.21,
     "city_table_load": 0.0,
-    "osrm": 7.1,
-    "corridor": 22.52,
+    "osrm": 7.56,
+    "corridor": 22.56,
     "fuel_plan": 0.5,
-    "geometry": 15.17,
-    "total": 51.35
+    "geometry": 14.32,
+    "total": 51.0
   }
 }

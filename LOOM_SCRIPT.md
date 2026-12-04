@@ -42,7 +42,7 @@ Open `http://127.0.0.1:8000/map/?start=New York, NY&finish=Los Angeles, CA`.
 
 `fuel/services/osrm.py`
 
-"One driving request. `OSRM_BASE_URL` is the setting, defaulting to the public OSRM server. The response is cached. A retry only happens if that call fails."
+"One driving request. `OSRM_BASE_URL` is the setting, defaulting to the public OSRM server. The response is cached. If the call fails it is retried once, but only when this request did not already call the geocoder, so the worst case is three external calls."
 
 `fuel/services/stops_index.py`
 

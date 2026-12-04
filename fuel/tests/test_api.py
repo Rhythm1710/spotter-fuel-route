@@ -178,3 +178,43 @@ class ApiTests(SimpleTestCase):
         )
         self.assertEqual(response.status_code, 502)
         self.assertIn("no route", response.json()["error"])
+
+    @patch("fuel.services.planner.get_route")
+    def test_osrm_may_retry_when_nothing_was_geocoded(self, get_route):
+        get_route.return_value = (_route(80), False, 1)
+        response = self.client.post(
+            "/api/route/",
+            data=json.dumps({"start": {"lat": 35, "lng": -98}, "finish": {"lat": 36, "lng": -97}}),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertTrue(get_route.call_args.kwargs["retry"])
+
+    @patch("fuel.services.planner.get_route")
+    @patch("fuel.services.planner.locate")
+    def test_osrm_does_not_retry_after_a_geocode_call(self, locate, get_route):
+        def located(lat, lng, calls):
+            return (
+                {
+                    "query": "place",
+                    "label": "place",
+                    "lat": lat,
+                    "lng": lng,
+                    "geocode_source": "nominatim",
+                    "from_cache": False,
+                },
+                0.0,
+                calls,
+            )
+
+        locate.side_effect = [located(40.7, -74.0, 1), located(34.05, -118.24, 1)]
+        get_route.return_value = (_route(80, start_lat=40.7), False, 1)
+        response = self.client.post(
+            "/api/route/",
+            data=json.dumps({"start": "an address", "finish": "another address"}),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertFalse(get_route.call_args.kwargs["retry"])
+        self.assertEqual(response.json()["external_calls"]["geocode"], 2)
+        self.assertLessEqual(response.json()["external_calls"]["total"], 3)

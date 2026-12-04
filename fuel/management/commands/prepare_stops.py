@@ -8,7 +8,7 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
-from fuel.pipeline import dedupe_fuel_rows, geocode_stops, load_city_index, read_fuel_csv
+from fuel.pipeline import dedupe_fuel_rows, geocode_stops, keep_us_stops, load_city_index, read_fuel_csv
 
 
 class Command(BaseCommand):
@@ -33,12 +33,14 @@ class Command(BaseCommand):
 
         raw_rows = read_fuel_csv(fuel_path)
         unique = dedupe_fuel_rows(raw_rows)
+        us_stops, outside_us = keep_us_stops(unique)
         index = load_city_index(cities_path)
-        matched, unmatched = geocode_stops(unique, index)
+        matched, unmatched = geocode_stops(us_stops, index)
 
         self.stdout.write(f"source rows: {len(raw_rows)}")
         self.stdout.write(f"unique OPIS ids: {len(unique)}")
         self.stdout.write(f"duplicates removed: {len(raw_rows) - len(unique)}")
+        self.stdout.write(f"outside the US, dropped: {len(outside_us)}")
         self.stdout.write(f"geocoded: {len(matched)}")
         self.stdout.write(f"unmatched: {len(unmatched)}")
         if unmatched:
@@ -51,8 +53,9 @@ class Command(BaseCommand):
         payload = {
             "source_rows": len(raw_rows),
             "unique_opis_ids": len(unique),
+            "outside_us_dropped": len(outside_us),
             "stops_written": len(matched),
-            "geocode": "offline city/state via data/us_cities.csv (GeoNames populated places)",
+            "geocode": "offline city/state via data/us_cities.csv; 50 US states and DC only",
             "stops": matched,
         }
         output_path.parent.mkdir(parents=True, exist_ok=True)

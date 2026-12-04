@@ -5,13 +5,16 @@ from django.conf import settings
 from django.test import SimpleTestCase
 
 from fuel.pipeline import (
+    US_STATES,
     canonical_key,
     dedupe_fuel_rows,
     geocode_stops,
+    keep_us_stops,
     load_city_index,
     lookup_city,
     name_keys,
     parse_place,
+    read_fuel_csv,
 )
 
 ROOT = Path(settings.BASE_DIR)
@@ -85,15 +88,18 @@ class PipelineTests(SimpleTestCase):
         self.assertEqual(matched[0]["lat"], 38.63)
 
     def test_committed_stops_match_the_csv(self):
-        from fuel.pipeline import read_fuel_csv
-
         raw = read_fuel_csv(ROOT / "data" / "fuel-prices.csv")
         deduped = dedupe_fuel_rows(raw)
+        us_stops, dropped = keep_us_stops(deduped)
         payload = json.loads((ROOT / "data" / "stops.json").read_text(encoding="utf-8"))
         self.assertEqual(payload["unique_opis_ids"], len(deduped))
+        self.assertEqual(payload["outside_us_dropped"], len(dropped))
+        self.assertEqual(payload["outside_us_dropped"], 112)
+        self.assertEqual(payload["stops_written"], len(us_stops))
+        self.assertEqual(len(us_stops), 6626)
         by_id = {stop["opis_id"]: stop for stop in payload["stops"]}
-        self.assertEqual(len(by_id), len(deduped))
-        for row in deduped:
+        self.assertEqual(set(by_id), {row["opis_id"] for row in us_stops})
+        for row in us_stops:
             stop = by_id[row["opis_id"]]
             self.assertAlmostEqual(stop["price"], row["price"])
             self.assertEqual(stop["state"], row["state"])
@@ -102,6 +108,14 @@ class PipelineTests(SimpleTestCase):
             self.assertLessEqual(stop["lat"], 72)
             self.assertLess(stop["lng"], -50)
             self.assertGreater(stop["lng"], -170)
+
+    def test_index_has_no_stops_outside_the_us(self):
+        payload = json.loads((ROOT / "data" / "stops.json").read_text(encoding="utf-8"))
+        states = {stop["state"] for stop in payload["stops"]}
+        self.assertTrue(states <= US_STATES)
+        for province in ("AB", "BC", "MB", "NB", "NS", "ON", "QC", "SK", "YT"):
+            self.assertNotIn(province, states)
+        self.assertEqual(len(payload["stops"]), 6626)
 
     def test_major_cities_resolve_offline(self):
         index = load_city_index(ROOT / "data" / "us_cities.csv")
