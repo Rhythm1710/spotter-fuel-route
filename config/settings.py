@@ -24,6 +24,10 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# OpenStreetMap tile servers reject requests without a Referer. Django's
+# default (same-origin) strips it, so the map would show "Access blocked" tiles.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 
